@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://iegoshua26.infinityfree.io/sitemap.xml
+Sitemap: https://iegoshua-creator.github.io/sitemap.xml
