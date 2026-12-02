@@ -1,0 +1,21 @@
+{
+  "_comment": "Видео недели на главной. Правите этот файл и выполните: python3 /workspace/site-iegoshua26-notes/stage2/apply-video-nedeli.py  Пустые youtube или poem — ссылка не выводится. cover — JPG обложки от корня сайта; cover_webp и cover_sm / cover_sm_webp необязательны (srcset). Подробности в changelog.md.",
+  "label": "Видео недели",
+  "title": "Бал",
+  "kicker": "Булгаковский цикл · часть 3",
+  "line": "Ну что же, здравствуй, королева.",
+  "cover": "images/home/video-nedeli-bal.jpg",
+  "cover_webp": "images/home/video-nedeli-bal.webp",
+  "cover_sm": "images/home/video-nedeli-bal-sm.jpg",
+  "cover_sm_webp": "images/home/video-nedeli-bal-sm.webp",
+  "cover_alt": "Бал — Булгаковский цикл",
+  "cover_width": 1280,
+  "cover_height": 720,
+  "cover_sm_width": 800,
+  "page": "media/bulgakov.html#684eENIKm2k",
+  "page_label": "Смотреть на сайте",
+  "youtube": "https://www.youtube.com/watch?v=684eENIKm2k",
+  "youtube_label": "YouTube",
+  "poem": "stihi/tcikl/bulg/bal.html",
+  "poem_label": "Читать текст"
+}

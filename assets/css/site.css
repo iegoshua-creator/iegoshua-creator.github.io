@@ -861,3 +861,70 @@ ul, ol { list-style: none; }
 .audio-text-link, .song-text-link a { font-family: var(--font-sans); font-size: 0.78rem; letter-spacing: 0.04em; }
 .audio-item .audio-text-link { display: inline-block; margin: -4px 0 6px; }
 .song-text-link { font-family: var(--font-sans); font-size: 0.9rem; margin-top: 16px; color: var(--color-ink-soft); }
+
+
+/* ===== Этап 2d (2.12.2026): «Видео недели» на главной вместо цитаты «Из архива» ===== */
+
+.home-week .week-card {
+    display: grid;
+    grid-template-columns: minmax(220px, 1.15fr) minmax(200px, 0.9fr);
+    gap: 28px 32px;
+    align-items: center;
+    min-width: 0;
+}
+
+.week-thumb {
+    border-radius: 4px;
+    box-shadow: 0 18px 40px -22px rgba(33, 28, 23, 0.55);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.week-thumb picture {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.week-card:hover .week-thumb,
+.week-thumb:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px -14px rgba(33, 28, 23, 0.6);
+}
+
+.week-card:hover .clip-play::before,
+.week-thumb:hover .clip-play::before { opacity: 1; }
+
+.week-text { min-width: 0; }
+
+.week-title {
+    font-size: clamp(1.8rem, 3vw, 2.45rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--color-ink);
+    margin: 0 0 12px;
+}
+
+.week-line {
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--color-ink-soft);
+    line-height: 1.5;
+    margin: 0 0 18px;
+}
+
+.week-links {
+    margin: 0;
+    padding-top: 0;
+}
+
+@media (max-width: 780px) {
+    .home-week .week-card {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        align-items: stretch;
+    }
+    .week-title { font-size: 1.85rem; margin-bottom: 8px; }
+    .week-line { margin-bottom: 14px; }
+}
