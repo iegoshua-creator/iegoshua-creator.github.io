@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Поиск по сайту — Гоша Спектор</title>
+<meta content="Поиск по названиям и текстам стихов, прозы, книг и медиа на авторском сайте Гоши Спектора." name="description"/>
+<meta content="noindex,follow" name="robots"/>
+<link href="https://iegoshua26.infinityfree.io/search.html" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="Гоша Спектор — авторский архив" property="og:site_name"/>
+<meta content="ru_RU" property="og:locale"/>
+<meta content="Поиск по сайту — Гоша Спектор" property="og:title"/>
+<meta content="Поиск по названиям и текстам стихов, прозы, книг и медиа на авторском сайте Гоши Спектора." property="og:description"/>
+<meta content="https://iegoshua26.infinityfree.io/search.html" property="og:url"/>
+<meta content="https://iegoshua26.infinityfree.io/images/og-default.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Поиск по сайту — Гоша Спектор" name="twitter:title"/>
+<meta content="Поиск по названиям и текстам стихов, прозы, книг и медиа на авторском сайте Гоши Спектора." name="twitter:description"/>
+<meta content="https://iegoshua26.infinityfree.io/images/og-default.jpg" name="twitter:image"/>
+<link href="assets/css/site.css" rel="stylesheet"/>
+</head>
+<body>
+<header class="header">
+<nav aria-label="Основная навигация" class="nav">
+<a class="nav-logo" href="index.html">Гоша Спектор</a>
+<input class="nav-toggle" id="nav-toggle" type="checkbox"/><label aria-label="Открыть меню" class="nav-toggle-label" for="nav-toggle"><span></span><span></span><span></span></label>
+<ul class="nav-menu"><li><a class="nav-link" href="index.html">Главная</a></li>
+<li><a class="nav-link" href="stihi.html">Стихи</a></li>
+<li><a class="nav-link" href="proza.html">Проза</a></li>
+<li><a class="nav-link" href="knigi.html">Книги</a></li>
+<li><a class="nav-link" href="media.html">Медиа</a></li>
+<li><a class="nav-link" href="svyaz.html">Связь</a></li>
+<li><a class="nav-link active" href="search.html">Поиск</a></li></ul>
+</nav>
+</header>
+<main>
+<section class="section-hero reveal">
+<div>
+<p class="eyebrow">Авторский архив</p>
+<h1 class="section-title">Поиск</h1>
+<p class="section-subtitle">По названиям и текстам всех произведений</p>
+</div>
+<div aria-hidden="true" class="section-index">007</div>
+</section>
+<section class="archive-layout">
+<aside class="archive-aside">
+<span>Раздел</span>
+<span class="aside-line"></span>
+<span>Поиск</span>
+</aside>
+<div class="archive-main special-main">
+<section class="content reveal">
+<form class="search-form" id="search-form" role="search">
+<label class="search-label" for="search-input">Слово, строка или название</label>
+<input autocomplete="off" class="search-input" id="search-input" name="q" placeholder="например: небо, скрип колёс, август…" type="search"/>
+</form>
+<p class="search-status" id="search-status">Загружаю указатель произведений…</p>
+<div id="search-results"></div>
+<noscript>
+<p class="search-noscript">Поиск работает только при включённом JavaScript. Без него можно найти нужное произведение через разделы «<a href="stihi.html">Стихи</a>», «<a href="proza.html">Проза</a>», «<a href="knigi.html">Книги</a>» и «<a href="media.html">Медиа</a>» — там собраны полные оглавления.</p>
+</noscript>
+</section>
+</div>
+</section>
+</main>
+<footer class="footer">
+<div class="footer-content">
+<div class="footer-links"><a class="footer-link" href="stihi/stihi1.html">Стихи XX век</a>
+<a class="footer-link" href="stihi/stihi2.html">Стихи XXI век</a>
+<a class="footer-link" href="stihi/tcikl.html">Циклы</a>
+<a class="footer-link" href="stihi/parod.html">Пародии</a>
+<a class="footer-link" href="knigi/vv2020.html">Вопросы к вечности</a>
+<a class="footer-link" href="knigi/pdrdllel.html">Параллельность</a>
+<a class="footer-link" href="https://t.me/stihivideo">Telegram «Стихи Видео»</a></div>
+<p class="footer-copyright">© 2026 Гоша Спектор. Все права защищены.</p>
+<div class="footer-counter">
+<table cellpadding="0" cellspacing="0" border="0" style="line-height:10px;">
+<tr><td colspan="2" style="padding:0;"><a href="https://www.24log.de" target="_blank"><img border="0" src="https://counter.24log.ru/buttons/cl4/45-0.gif" alt="html counter" title="" style="margin:0;padding:0;" /></a><a href="https://www.24log.ru" target="_blank"><img border="0" src="https://counter.24log.ru/counter?redir=1&id=282604&t=45&st=1&d=5&nojs=1" alt="счетчик посетителей сайта" title="счетчик для сайта" style="margin:0;padding:0;" /></a></td></tr></table>
+</div>
+</div>
+</footer>
+<script>
+(function () {
+  "use strict";
+  var input = document.getElementById("search-input");
+  var status = document.getElementById("search-status");
+  var results = document.getElementById("search-results");
+  var data = null;
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function snippetFor(item, query) {
+    var lowerText = item.x.toLowerCase();
+    var idx = lowerText.indexOf(query);
+    if (idx === -1) {
+      return item.s;
+    }
+    var start = Math.max(0, idx - 50);
+    var end = Math.min(item.x.length, idx + query.length + 70);
+    var chunk = item.x.substring(start, end).replace(/\s+/g, " ").trim();
+    return (start > 0 ? "…" : "") + chunk + (end < item.x.length ? "…" : "");
+  }
+
+  function highlight(text, query) {
+    var escaped = escapeHtml(text);
+    if (!query) return escaped;
+    var re = new RegExp("(" + query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig");
+    return escaped.replace(re, "<mark>$1</mark>");
+  }
+
+  function render(items, query) {
+    results.innerHTML = "";
+    if (!query) {
+      status.textContent = data.length + " произведений в указателе. Начните вводить запрос.";
+      return;
+    }
+    if (!items.length) {
+      status.textContent = "Ничего не найдено по запросу «" + query + "».";
+      return;
+    }
+    status.textContent = "Найдено: " + items.length;
+    var ul = document.createElement("ul");
+    ul.className = "work-list";
+    items.slice(0, 80).forEach(function (item) {
+      var li = document.createElement("li");
+      li.className = "work-item search-result";
+      li.innerHTML =
+        '<div class="search-result-body">' +
+        '<a class="work-title" href="' + item.u + '">' + highlight(item.t, query) + "</a>" +
+        '<p class="search-snippet">' + highlight(item.snippet, query) + "</p>" +
+        "</div>" +
+        '<span class="work-meta">' + item.c + "</span>";
+      ul.appendChild(li);
+    });
+    results.appendChild(ul);
+  }
+
+  function doSearch(rawQuery) {
+    if (!data) return;
+    var query = rawQuery.trim().toLowerCase();
+    if (!query) {
+      render([], "");
+      return;
+    }
+    var matches = [];
+    for (var i = 0; i < data.length; i++) {
+      var item = data[i];
+      var hayTitle = item.t.toLowerCase();
+      var hayText = item.x.toLowerCase();
+      if (hayTitle.indexOf(query) !== -1 || hayText.indexOf(query) !== -1) {
+        matches.push({
+          t: item.t,
+          u: item.u,
+          c: item.c,
+          snippet: snippetFor(item, query),
+        });
+      }
+    }
+    render(matches, query);
+  }
+
+  fetch("assets/search/index.json")
+    .then(function (r) {
+      if (!r.ok) throw new Error("bad response");
+      return r.json();
+    })
+    .then(function (json) {
+      data = json;
+      var params = new URLSearchParams(window.location.search);
+      var q = params.get("q") || "";
+      input.value = q;
+      if (q) {
+        doSearch(q);
+      } else {
+        status.textContent = data.length + " произведений в указателе. Начните вводить запрос.";
+      }
+    })
+    .catch(function () {
+      status.textContent = "Не удалось загрузить указатель поиска. Попробуйте обновить страницу.";
+    });
+
+  input.addEventListener("input", function () {
+    doSearch(input.value);
+  });
+
+  document.getElementById("search-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    doSearch(input.value);
+  });
+})();
+</script>
+</body>
+</html>

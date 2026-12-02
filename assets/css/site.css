@@ -1,0 +1,863 @@
+/* =========================================================
+   ГОША СПЕКТОР — Литературный архив
+   Редизайн 2026. Без внешних шрифтов, без JavaScript.
+   Мобильное меню и все анимации — чистый CSS.
+   ========================================================= */
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --color-bg: #f5f0e4;
+    --color-bg-soft: #efe8d8;
+    --color-paper: #fbf8f0;
+    --color-ink: #211c17;
+    --color-ink-soft: #5c5347;
+    --color-ink-faint: #8b8071;
+    --color-border: #ddd2ba;
+    --color-border-strong: #c9bb9c;
+    --color-accent: #7c2d3a;
+    --color-accent-soft: #a24a52;
+    --color-gold: #a8763e;
+    --color-footer-bg: #201a15;
+    --color-footer-text: #e8ded0;
+    --color-footer-text-soft: #a99d8a;
+
+    --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "PT Serif", serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+    --max-width: 1200px;
+    --content-width: 700px;
+    --header-height: 76px;
+    --transition: 0.25s ease;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: var(--font-serif);
+    background: var(--color-bg);
+    color: var(--color-ink);
+    line-height: 1.7;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+img, video, audio { max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea { font: inherit; }
+ul, ol { list-style: none; }
+
+/* ===== CSS-only "reveal" — плавное появление без JS ===== */
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.reveal { animation: fadeInUp 0.7s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal, html { animation: none !important; scroll-behavior: auto; }
+}
+
+/* ===== Header / навигация (чистый CSS, без JS) ===== */
+
+.header {
+    position: sticky;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(245, 240, 228, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.nav {
+    max-width: var(--max-width);
+    min-height: var(--header-height);
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+}
+
+.nav-logo {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    letter-spacing: 0.02em;
+    color: var(--color-ink);
+}
+
+.nav-menu { display: flex; gap: 2rem; align-items: center; }
+
+.nav-link {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-ink-soft);
+    padding-bottom: 4px;
+    border-bottom: 1px solid transparent;
+    transition: color var(--transition), border-color var(--transition);
+}
+
+.nav-link:hover { color: var(--color-accent); }
+.nav-link.active { color: var(--color-ink); border-bottom-color: var(--color-accent); }
+
+.nav-toggle { display: none; }
+
+.nav-toggle-label {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 32px; height: 32px;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+.nav-toggle-label span {
+    display: block; height: 2px; width: 100%;
+    background: var(--color-ink);
+    transition: transform var(--transition), opacity var(--transition);
+}
+
+.nav-toggle:checked ~ .nav-toggle-label span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle:checked ~ .nav-toggle-label span:nth-child(2) { opacity: 0; }
+.nav-toggle:checked ~ .nav-toggle-label span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+@media (max-width: 780px) {
+    .nav-toggle-label { display: flex; }
+    .nav-menu {
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        background: var(--color-paper);
+        border-bottom: 1px solid var(--color-border);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height var(--transition);
+    }
+    .nav-toggle:checked ~ .nav-menu { max-height: 400px; }
+    .nav-link { width: 100%; padding: 14px 32px; border-bottom: 1px solid var(--color-border); }
+}
+
+/* ===== Главная: hero ===== */
+
+.home-intro {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 96px 32px 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+}
+
+.eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: 20px;
+}
+
+.home-title { font-size: clamp(3rem, 8vw, 5.5rem); line-height: 0.95; font-weight: 400; color: var(--color-ink); }
+.home-title em { display: block; font-style: italic; color: var(--color-accent); margin-top: 4px; }
+.home-rule { width: 64px; height: 2px; background: var(--color-ink); margin: 28px 0 24px; }
+.home-lead { font-size: 1.15rem; color: var(--color-ink-soft); max-width: 32ch; }
+
+.home-mark {
+    font-family: var(--font-sans);
+    display: flex; align-items: center; gap: 14px;
+    color: var(--color-border-strong);
+    white-space: nowrap;
+    margin-top: 8px;
+}
+.home-mark span:nth-child(1) { writing-mode: vertical-rl; font-size: 0.75rem; letter-spacing: 0.1em; color: var(--color-ink-faint); }
+.home-mark span:nth-child(2) { color: var(--color-border-strong); }
+.home-mark span:nth-child(3) { font-size: 1.6rem; color: var(--color-accent-soft); }
+
+@media (max-width: 780px) {
+    .home-intro { flex-direction: column; padding: 56px 24px 40px; }
+    .home-mark { align-self: flex-end; }
+}
+
+/* ===== Карточки разделов ===== */
+
+.home-sections {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 32px 32px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--color-border);
+}
+
+.editorial-card {
+    position: relative;
+    padding: 40px 32px;
+    border-bottom: 1px solid var(--color-border);
+    border-right: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    transition: background var(--transition);
+}
+
+.home-sections .editorial-card:nth-child(2n) { border-right: none; }
+.editorial-card:hover { background: var(--color-bg-soft); }
+
+.card-number { font-family: var(--font-sans); font-size: 0.75rem; letter-spacing: 0.1em; color: var(--color-gold); margin-bottom: 18px; }
+.card-title { font-size: 2.25rem; color: var(--color-ink); margin-bottom: 8px; }
+.card-meta { font-family: var(--font-sans); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-ink-faint); }
+
+.card-arrow {
+    position: absolute; top: 40px; right: 32px;
+    font-size: 1.1rem;
+    color: var(--color-border-strong);
+    transition: color var(--transition), transform var(--transition);
+}
+.editorial-card:hover .card-arrow { color: var(--color-accent); transform: translate(3px, -3px); }
+
+.card-poetry:hover { box-shadow: inset 3px 0 0 var(--color-accent); }
+.card-prose:hover { box-shadow: inset 3px 0 0 #4a6a5c; }
+.card-books:hover { box-shadow: inset 3px 0 0 var(--color-gold); }
+.card-media:hover { box-shadow: inset 3px 0 0 #4a5a7a; }
+
+@media (max-width: 780px) {
+    .home-sections { grid-template-columns: 1fr; padding: 0 24px 24px; }
+    .home-sections .editorial-card { border-right: none; }
+}
+
+/* ===== Из архива (главная, цитата) ===== */
+
+.home-archive {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 64px 32px 96px;
+    border-top: 1px solid var(--color-border);
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 32px;
+}
+
+.archive-label { font-family: var(--font-sans); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-ink-faint); padding-top: 6px; }
+.archive-kicker { font-family: var(--font-sans); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent); margin-bottom: 16px; }
+
+.featured-poem { font-size: 1.3rem; font-style: italic; color: var(--color-ink); border-left: 2px solid var(--color-accent); padding-left: 24px; margin-bottom: 20px; }
+.featured-poem p { margin-bottom: 4px; }
+
+.archive-link { font-family: var(--font-sans); font-size: 0.8rem; letter-spacing: 0.06em; color: var(--color-accent); border-bottom: 1px solid var(--color-accent-soft); padding-bottom: 2px; }
+.archive-link:hover { color: var(--color-ink); border-color: var(--color-ink); }
+
+@media (max-width: 780px) {
+    .home-archive { grid-template-columns: 1fr; padding: 48px 24px 64px; }
+}
+
+/* ===== Секция-хиро для внутренних разделов ===== */
+
+.section-hero {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 72px 32px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.section-title { font-size: clamp(2.5rem, 6vw, 4rem); color: var(--color-ink); margin-top: 12px; }
+.section-subtitle { font-family: var(--font-sans); font-size: 0.95rem; color: var(--color-ink-soft); margin-top: 10px; }
+.section-index { font-family: var(--font-serif); font-size: 4.5rem; color: var(--color-border-strong); line-height: 1; }
+
+@media (max-width: 780px) {
+    .section-hero { flex-direction: column; align-items: flex-start; gap: 16px; padding: 48px 24px 32px; }
+    .section-index { font-size: 3rem; }
+}
+
+/* ===== Layout архива: боковая метка + список ===== */
+
+.archive-layout {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 48px 32px 96px;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 32px;
+}
+
+.archive-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink-faint);
+    position: sticky;
+    top: calc(var(--header-height) + 24px);
+    align-self: start;
+}
+
+.archive-aside span:last-child { color: var(--color-ink); font-weight: 600; }
+.aside-line { width: 32px; height: 1px; background: var(--color-border-strong); }
+.archive-main { min-width: 0; }
+
+@media (max-width: 780px) {
+    .archive-layout { grid-template-columns: 1fr; padding: 32px 24px 64px; }
+    .archive-aside { position: static; flex-direction: row; align-items: center; }
+}
+
+/* ===== Списки работ ===== */
+
+.work-list { display: flex; flex-direction: column; }
+
+.work-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.work-title { font-size: 1.15rem; color: var(--color-ink); transition: color var(--transition), padding-left var(--transition); }
+.work-item:hover .work-title { color: var(--color-accent); padding-left: 6px; }
+.work-meta { font-family: var(--font-sans); font-size: 0.75rem; letter-spacing: 0.04em; color: var(--color-ink-faint); white-space: nowrap; }
+
+/* Карточные списки (циклы, обзорные страницы) */
+
+.card-list { display: flex; flex-direction: column; }
+
+.card-row {
+    display: flex; align-items: center; gap: 24px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--color-border);
+    transition: padding-left var(--transition);
+}
+.card-row:hover { padding-left: 8px; }
+
+.card-num { font-family: var(--font-sans); font-size: 0.8rem; color: var(--color-gold); min-width: 28px; }
+.card-body { flex: 1; min-width: 0; }
+.card-body h2 { font-size: 1.4rem; color: var(--color-ink); margin-bottom: 4px; }
+.card-body p { font-family: var(--font-sans); font-size: 0.85rem; color: var(--color-ink-soft); }
+
+.card-row .card-arrow { position: static; color: var(--color-border-strong); transition: color var(--transition), transform var(--transition); }
+.card-row:hover .card-arrow { color: var(--color-accent); transform: translateX(3px); }
+
+.lead-quote {
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--color-ink-soft);
+    border-left: 2px solid var(--color-border-strong);
+    padding-left: 22px;
+    margin: 32px 0;
+}
+
+/* ===== Заголовок внутренней страницы ===== */
+
+.page-header { max-width: var(--content-width); margin: 0 auto; padding: 72px 32px 32px; }
+.page-title { font-size: clamp(1.8rem, 4vw, 2.6rem); color: var(--color-ink); line-height: 1.25; }
+.page-subtitle { font-family: var(--font-sans); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-accent); margin-top: 12px; }
+.page-divider { width: 48px; height: 2px; background: var(--color-border-strong); margin-top: 24px; }
+
+/* ===== Текст произведения ===== */
+
+.content, .poetry-content { max-width: var(--content-width); margin: 0 auto; padding: 0 32px 96px; font-size: 1.15rem; color: var(--color-ink); }
+.content-wide { max-width: 900px; }
+.content p, .poetry-content p { margin-bottom: 1.2em; }
+.content img, .poetry-content img { display: block; margin: 24px auto; border: 1px solid var(--color-border); }
+.content a, .poetry-content a { color: var(--color-accent); border-bottom: 1px solid var(--color-accent-soft); }
+.content a:hover, .poetry-content a:hover { color: var(--color-ink); }
+.content h3, .content h4, .content h5, .content h6,
+.poetry-content h3, .poetry-content h4, .poetry-content h5, .poetry-content h6 { font-size: 1.3rem; margin: 1.4em 0 0.6em; color: var(--color-ink); }
+.content audio, .poetry-content audio { width: 100%; margin: 8px 0 20px; }
+.content iframe, .poetry-content iframe { max-width: 100%; border: 1px solid var(--color-border); }
+
+.content article h1, .poetry-content article h1 { font-size: 1.8rem; margin-bottom: 24px; color: var(--color-ink); }
+.content article > div, .poetry-content article > div { margin-bottom: 1.4em; }
+
+/* Компонентные ссылки (списки, карточки) внутри .content не должны
+   наследовать общий стиль инлайн-ссылок — фиксируем специфичность явно */
+.content .work-title,
+.content .card-row,
+.content .archive-link {
+    border-bottom: none;
+}
+.content .work-title { color: var(--color-ink); }
+.content .work-item:hover .work-title { color: var(--color-accent); }
+.content .card-row { color: inherit; }
+.content .card-row:hover .card-body h2 { color: var(--color-accent); }
+.content .archive-link { color: var(--color-accent); border-bottom: 1px solid var(--color-accent-soft); }
+.content .archive-link:hover { color: var(--color-ink); border-color: var(--color-ink); }
+
+@media (max-width: 780px) {
+    .page-header, .content, .poetry-content { padding-left: 24px; padding-right: 24px; }
+}
+
+.special-main .work-list { max-width: var(--content-width); }
+
+/* ===== Контакты ===== */
+
+.contact-card { max-width: 420px; padding: 40px; border: 1px solid var(--color-border); background: var(--color-paper); }
+.contact-card h3 { font-size: 1.5rem; margin-bottom: 24px; color: var(--color-ink); }
+.contact-label { font-family: var(--font-sans); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ink-faint); margin-top: 18px; }
+.contact-value { font-size: 1.05rem; margin-top: 4px; }
+.contact-value a { color: var(--color-accent); border-bottom: 1px solid var(--color-accent-soft); }
+.contact-value a:hover { color: var(--color-ink); }
+
+/* ===== Подвал ===== */
+
+.footer { background: var(--color-footer-bg); color: var(--color-footer-text); margin-top: 64px; }
+.footer-content { max-width: var(--max-width); margin: 0 auto; padding: 48px 32px; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-bottom: 24px; }
+.footer-link { font-family: var(--font-sans); font-size: 0.78rem; letter-spacing: 0.05em; color: var(--color-footer-text-soft); transition: color var(--transition); }
+.footer-link:hover { color: var(--color-footer-text); }
+.footer-copyright { font-family: var(--font-sans); font-size: 0.72rem; color: var(--color-footer-text-soft); padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.08); }
+.footer-counter { margin-top: 16px; }
+.footer-counter table { border-collapse: collapse; line-height: 10px; }
+.footer-counter img {
+    display: inline-block;
+    vertical-align: middle;
+    width: auto;
+    height: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+
+/* ===== Поиск ===== */
+
+.search-form { margin-bottom: 8px; }
+
+.search-label {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-ink-faint);
+    margin-bottom: 10px;
+}
+
+.search-input {
+    width: 100%;
+    max-width: 520px;
+    padding: 14px 16px;
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    color: var(--color-ink);
+    background: var(--color-paper);
+    border: 1px solid var(--color-border-strong);
+    border-radius: 2px;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--color-accent);
+}
+
+.search-status {
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    color: var(--color-ink-faint);
+    margin: 20px 0 8px;
+}
+
+.audio-list { display: flex; flex-direction: column; gap: 4px; }
+.audio-item { padding: 18px 0; border-bottom: 1px solid var(--color-border); }
+.audio-title { font-size: 1.1rem; color: var(--color-ink); margin-bottom: 8px; }
+.audio-item audio { width: 100%; margin: 0; }
+
+.audio-embed { width: 100%; }
+.audio-embed iframe { display: block; width: 100%; height: 143px; border: none; border-radius: 2px; }
+
+/* Responsive 16:9 frames for YouTube embeds (media/video-pesni and video pages). */
+.song-video-list {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+}
+
+.song-video-title {
+    font-size: 1.4rem;
+    margin: 0 0 12px;
+    color: var(--color-ink);
+}
+
+.video-contents-link {
+    margin-bottom: 32px;
+}
+
+.song-video-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: 0;
+    padding-bottom: 56.25%;
+    overflow: hidden;
+}
+
+@supports (aspect-ratio: 16 / 9) {
+    .song-video-frame {
+        height: auto;
+        padding-bottom: 0;
+    }
+}
+
+.song-video-frame iframe,
+.content .song-video-frame iframe,
+.poetry-content .song-video-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.empty-note {
+    font-family: var(--font-sans);
+    font-style: italic;
+    color: var(--color-ink-faint);
+    padding: 8px 0 24px;
+}
+
+.search-noscript {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    color: var(--color-ink-soft);
+    margin-top: 16px;
+}
+
+.search-noscript a {
+    color: var(--color-accent);
+    border-bottom: 1px solid var(--color-accent-soft);
+}
+
+.search-result {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.search-result-body { min-width: 0; }
+
+.search-snippet {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    color: var(--color-ink-soft);
+    margin-top: 4px;
+    line-height: 1.5;
+}
+
+.search-result mark {
+    background: rgba(124, 45, 58, 0.16);
+    color: var(--color-accent);
+    padding: 0 1px;
+}
+
+@media print {
+    .header, .footer, .nav-toggle-label { display: none; }
+    body { background: #fff; color: #000; }
+}
+
+
+/* ===== Клипы: сетка карточек (медиа) ===== */
+
+.clip-section {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 16px 32px 48px;
+}
+
+.clip-section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 24px;
+    margin-bottom: 20px;
+}
+
+.clip-section-head h2 {
+    font-size: 1.7rem;
+    color: var(--color-ink);
+    font-weight: 400;
+}
+
+.clip-lead {
+    max-width: 46rem;
+    font-size: 1.05rem;
+    color: var(--color-ink-soft);
+    margin: 0 0 28px;
+    line-height: 1.7;
+}
+
+.clip-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+}
+
+@media (min-width: 781px) {
+    .clip-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 1020px) {
+    .clip-grid { grid-template-columns: 1fr 1fr 1fr; }
+}
+
+.clip-card {
+    background: var(--color-paper);
+    border: 1px solid var(--color-border);
+    padding: 0 0 16px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.clip-thumb,
+.clip-frame {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: 0;
+    padding-bottom: 56.25%;
+    overflow: hidden;
+    background: #1a1612;
+}
+
+@supports (aspect-ratio: 16 / 9) {
+    .clip-thumb,
+    .clip-frame {
+        height: auto;
+        padding-bottom: 0;
+    }
+}
+
+.clip-thumb img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    margin: 0;
+    border: 0;
+}
+
+.clip-play {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 0;
+}
+
+.clip-play::before {
+    content: "";
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    opacity: 0.92;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+}
+
+.clip-play::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 8px 0 8px 14px;
+    border-color: transparent transparent transparent #fff;
+    margin-left: 3px;
+}
+
+.clip-card:hover .clip-play::before { opacity: 1; }
+
+.clip-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.clip-title {
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--color-ink);
+    margin: 14px 16px 4px;
+    line-height: 1.35;
+}
+
+.clip-meta {
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    color: var(--color-ink-faint);
+    margin: 0 16px 10px;
+}
+
+.clip-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin: auto 16px 0;
+    padding-top: 4px;
+}
+
+.clip-links a {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    color: var(--color-accent);
+    border-bottom: 1px solid var(--color-accent-soft);
+}
+
+.clip-links a:hover { color: var(--color-ink); }
+
+.clip-audio-list {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 8px 32px 64px;
+}
+
+@media (max-width: 780px) {
+    .clip-section,
+    .clip-audio-list { padding-left: 24px; padding-right: 24px; }
+}
+
+.clip-thumb-text {
+    background: var(--color-accent);
+    text-decoration: none;
+}
+.clip-tg-label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    color: #fff;
+    font-family: var(--font-sans);
+    font-size: 0.92rem;
+    letter-spacing: 0.06em;
+    text-align: center;
+    padding: 12px;
+}
+.clip-thumb-text:hover .clip-tg-label { opacity: 0.92; }
+
+/* ===== Этап 2 (2.12.2026): главная — иллюстрация в hero и превью рубрик ===== */
+
+.home-intro { align-items: center; padding: 72px 32px 56px; }
+.home-intro-copy { flex: 1 1 auto; min-width: 0; }
+
+.home-art {
+    position: relative;
+    flex: 0 0 min(46%, 520px);
+    margin: 0;
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--color-footer-bg);
+    box-shadow: 0 18px 40px -22px rgba(33, 28, 23, 0.55);
+    aspect-ratio: 4 / 3;
+}
+.home-art img { display: block; width: 100%; height: 100%; object-fit: cover; margin: 0; border: 0; }
+.home-art figcaption {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    padding: 56px 24px 20px;
+    background: linear-gradient(to top, rgba(20, 15, 12, 0.82), rgba(20, 15, 12, 0));
+    color: #f3ead9;
+}
+.home-art figcaption q { display: block; font-style: italic; font-size: 1.1rem; line-height: 1.4; quotes: none; }
+.home-art-years {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 0.7rem; letter-spacing: 0.18em;
+    color: #d9b98a; margin-bottom: 6px;
+}
+
+.editorial-card { flex-direction: row; align-items: center; gap: 24px; padding: 28px 32px; }
+.editorial-card .card-text { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; }
+.card-thumb {
+    flex: 0 0 240px;
+    aspect-ratio: 3 / 2;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    background: var(--color-bg-soft);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+.card-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; margin: 0; border: 0; }
+.editorial-card:hover .card-thumb { transform: translateY(-2px); box-shadow: 0 10px 22px -14px rgba(33, 28, 23, 0.6); }
+.editorial-card .card-arrow { top: 14px; right: 18px; }
+.editorial-card .card-title { margin-bottom: 10px; }
+
+@media (max-width: 1000px) {
+    .card-thumb { flex-basis: 170px; }
+}
+
+@media (max-width: 780px) {
+    .home-intro { align-items: stretch; padding: 40px 24px 32px; gap: 28px; }
+    .home-art { flex: 0 0 auto; width: 100%; aspect-ratio: 16 / 11; }
+    .home-art figcaption { padding: 40px 18px 14px; }
+    .home-art figcaption q { font-size: 1rem; }
+    .editorial-card { padding: 20px 4px; gap: 16px; }
+    .card-thumb { flex-basis: 132px; }
+    .card-title { font-size: 1.9rem; }
+    .editorial-card .card-arrow { display: none; }
+}
+
+/* ===== Этап 2: «предыдущее / следующее» и связи стихотворение ↔ видео/аудио ===== */
+
+.poem-extras { max-width: var(--content-width); margin: -56px auto 0; padding: 0 32px 72px; }
+.poem-media { border-top: 1px solid var(--color-border); padding-top: 24px; margin-bottom: 28px; }
+.poem-media h2 { font-family: var(--font-sans); font-size: 0.75rem; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-ink-faint); margin-bottom: 12px; }
+.poem-media ul { display: flex; flex-direction: column; gap: 8px; }
+.poem-media a { font-size: 1.05rem; color: var(--color-accent); border-bottom: 1px solid var(--color-accent-soft); }
+.poem-media a:hover { color: var(--color-ink); border-color: var(--color-ink); }
+.poem-media a span { font-size: 0.8em; margin-right: 4px; }
+
+.poem-nav {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: stretch;
+    gap: 16px;
+    border-top: 1px solid var(--color-border);
+    padding-top: 20px;
+    font-family: var(--font-sans);
+}
+.poem-nav a { display: flex; flex-direction: column; gap: 4px; min-width: 0; color: var(--color-ink); }
+.poem-nav-next { text-align: right; align-items: flex-end; }
+.poem-nav-label { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-ink-faint); }
+.poem-nav-title { font-family: var(--font-serif); font-size: 1rem; line-height: 1.35; overflow-wrap: anywhere; }
+.poem-nav a:hover .poem-nav-title { color: var(--color-accent); }
+.poem-nav-up { align-self: center; justify-content: center; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent) !important; text-align: center; }
+.poem-nav-up:hover { color: var(--color-ink) !important; }
+
+@media (max-width: 780px) {
+    .poem-extras { padding: 0 24px 56px; }
+    .poem-nav { grid-template-columns: 1fr 1fr; }
+    .poem-nav-up { grid-column: 1 / -1; grid-row: 2; padding-top: 4px; }
+}
+
+.audio-text-link, .song-text-link a { font-family: var(--font-sans); font-size: 0.78rem; letter-spacing: 0.04em; }
+.audio-item .audio-text-link { display: inline-block; margin: -4px 0 6px; }
+.song-text-link { font-family: var(--font-sans); font-size: 0.9rem; margin-top: 16px; color: var(--color-ink-soft); }
