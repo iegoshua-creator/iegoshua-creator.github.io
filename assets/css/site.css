@@ -1086,3 +1086,20 @@ ul, ol { list-style: none; }
     border: 0;
     letter-spacing: 0.06em;
 }
+
+/* ===== Этап 4 (5.12.2026): подтверждение авторства — Стихи.ру, Suno ===== */
+
+.source-note {
+    margin: 28px 0 0;
+    font-family: var(--font-sans);
+    font-size: 0.74rem;
+    letter-spacing: 0.03em;
+    line-height: 1.5;
+    color: var(--color-ink-faint);
+}
+.source-note a {
+    color: var(--color-ink-soft);
+    border-bottom: 1px solid var(--color-border);
+    text-decoration: none;
+}
+.source-note a:hover { color: var(--color-accent); border-color: var(--color-accent); }
