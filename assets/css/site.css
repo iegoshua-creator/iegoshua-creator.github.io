@@ -928,3 +928,161 @@ ul, ol { list-style: none; }
     .week-title { font-size: 1.85rem; margin-bottom: 8px; }
     .week-line { margin-bottom: 14px; }
 }
+
+
+/* ===== Этап 3 (5.12.2026): Telegram, книги, гостевая ===== */
+
+.home-cta {
+    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 10px 16px;
+}
+.tg-subscribe,
+.footer-tg {
+    display: inline-block;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 3px;
+    padding: 10px 16px;
+    transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+.tg-subscribe {
+    color: #f3ead9;
+    background: var(--color-accent);
+    border: 1px solid var(--color-accent);
+}
+.tg-subscribe:hover { background: #5e212b; border-color: #5e212b; color: #fff; }
+.tg-subscribe-note {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--color-ink-faint);
+}
+
+.footer-subscribe {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    margin: 4px 0 22px;
+}
+.footer-tg {
+    color: #f3ead9;
+    background: transparent;
+    border: 1px solid rgba(217, 185, 138, 0.55);
+}
+.footer-tg:hover { background: rgba(217, 185, 138, 0.14); color: #fff; border-color: #d9b98a; }
+.footer-tg-name {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--color-footer-text-soft);
+}
+
+.book-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+}
+.book-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: var(--color-paper);
+    border: 1px solid var(--color-border);
+    padding: 20px;
+    min-width: 0;
+}
+.book-cover {
+    display: block;
+    background: var(--color-paper);
+    border: 1px solid var(--color-border);
+    overflow: hidden;
+}
+.book-cover img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border: 0;
+}
+.book-year {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+    margin: 0 0 6px;
+}
+.book-card .book-title {
+    font-size: 1.7rem;
+    font-weight: 400;
+    margin: 0 0 8px;
+    line-height: 1.25;
+}
+.book-card .book-title a { color: var(--color-ink); border: 0; }
+.book-card .book-title a:hover { color: var(--color-accent); }
+.book-meta { font-size: 1rem; color: var(--color-ink-soft); margin: 0 0 16px; }
+.book-downloads {
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    margin: 0 0 12px;
+}
+.book-dl-label {
+    display: block;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ink-faint);
+    font-size: 0.72rem;
+    margin-bottom: 8px;
+}
+.book-downloads a,
+.book-dl-links a {
+    color: var(--color-accent);
+    border-bottom: 1px solid var(--color-accent-soft);
+    margin-right: 14px;
+}
+.book-downloads a:hover,
+.book-dl-links a:hover { color: var(--color-ink); border-color: var(--color-ink); }
+.book-page-actions { margin-top: 8px; }
+.book-page-cover { max-width: 320px; }
+
+@media (max-width: 780px) {
+    .book-list { grid-template-columns: 1fr; gap: 24px; }
+    .book-page-cover { max-width: 220px; }
+}
+
+.guestbook {
+    max-width: var(--content-width);
+}
+.guestbook-lead {
+    font-size: 1.15rem;
+    color: var(--color-ink-soft);
+    margin-bottom: 28px;
+}
+#HCB_comment_box {
+    background: var(--color-paper);
+    border: 1px solid var(--color-border);
+    padding: 20px 22px 12px;
+    min-height: 180px;
+}
+#HCB_comment_box input,
+#HCB_comment_box textarea {
+    font-family: var(--font-serif);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    color: var(--color-ink);
+}
+#HCB_comment_box input[type="submit"],
+#HCB_comment_box button {
+    font-family: var(--font-sans);
+    background: var(--color-accent);
+    color: #f3ead9;
+    border: 0;
+    letter-spacing: 0.06em;
+}
