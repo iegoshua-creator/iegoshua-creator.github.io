@@ -1103,3 +1103,18 @@ ul, ol { list-style: none; }
     text-decoration: none;
 }
 .source-note a:hover { color: var(--color-accent); border-color: var(--color-accent); }
+
+
+/* ===== Этап 5 (6.12.2026): внешние ссылки в блоке «Видео и аудио» ===== */
+
+.poem-media a.poem-media-ext {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ink-faint);
+    margin-left: 12px;
+    border-bottom: 1px solid transparent;
+    white-space: nowrap;
+}
+.poem-media a.poem-media-ext:hover { color: var(--color-accent); border-color: var(--color-accent); }
